@@ -1,0 +1,41 @@
+import java.util.Scanner;
+public class numberGuess {
+    
+    public static void  guessingNumberGame(){
+        Scanner sc = new Scanner(System.in);
+    int number = 1 + (int)( 100 * Math.random());
+    
+    int k = 5;
+
+    System.out.println("Choose a number between (1 and 100). ");
+    System.out.println("You have just "
+        + k + " attempts to correct one Number." 
+    );
+
+    for(int i = 0; i < k; i++ ){
+        System.out.print("Guess any One Number: ");
+        int guess = sc.nextInt();
+
+        if(guess == number){
+            System.out.println("Congratulations! You guessed the correct number. ");
+            sc.close();
+
+            return;
+
+        }
+
+        else if(guess < number){
+            System.out.println("Number is greater than guess" + guess);
+        }
+        else{
+        System.out.println("Number is less than " + guess);
+    }
+   }
+      System.out.println("You have exhausted all attempeted: The correct Number was "+ number);
+      sc.close();
+   }
+
+   public static void main(String[] args) {
+    guessingNumberGame(); 
+   }
+}
